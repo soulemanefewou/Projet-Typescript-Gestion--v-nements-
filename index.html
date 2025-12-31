@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrgPro–Gestion d'évènements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+    <header id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#home" class="logo">OrgaPro</a>
+            </div>
+
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#create">Créer un évènement</a></li>
+                    <li><a href="#filters">Filtres</a></li>
+                    <li><a href="#list">Liste</a></li>
+                </ul>
+               <!--  <button class="theme-toggle" id="theme-toggle" title="Changer de thème">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button> -->
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="p1">
+                Rencontrez, partagez,<span class="vivez">vivez ensemble</span> des moments uniques
+            </p>
+            <p class="p2">Rejoignez une communauté passionnée qui donne vie à des expériences mémorables. Que vous soyez participant ou organisateur, trouvez votre prochaine aventure.</p>
+            <a href="#create" class="cta-button">Créer un évènement</a>
+        </div>
+        <div ><img class="img" src="img.jpg" alt=""></div>
+    </section>
+
+    <main class="container">
+        <section id="alerts" class="alerts" aria-live="polite"></section>
+        <div class="user-event">
+            <section id="create" class="card">
+            <div class="event">
+                <h2>Nouvel évènement</h2>
+                <p>Créer vos évenements.</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="event-form" class="form-grid">
+                <h1>Evènement</h1>
+                <div class="form-group">
+                    <input type="text" id="event-title" required />
+                    <label for="">Titre</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="event-place" required />
+                    <label>Lieu</label>
+                </div>
+                <div class="form-group">
+                    <input type="datetime-local" id="event-date" required />
+                    
+                </div>
+                <div class="form-group">
+                    <select id="event-category" required>
+                        <option value="">Categorie...</option>
+                        <option value="conférence">Conférence</option>
+                        <option value="sport">Sport</option>
+                        <option value="atelier">Atelier</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                    
+                </div>
+                <div class="form-group">
+                    <input type="number" id="event-capacity" min="1" value="25" required />
+                    <label>places</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="event-description" rows="3" required></textarea>
+                    <label>Description</label>
+                </div>
+                <button type="submit" class="cta-button">Ajouter</button>
+            </form>
+            </div>
+            
+        </section>
+
+        <section id="users" class="card">
+            <div class="event">
+                <h2>Ajouter un utilisateur</h2>
+                <p>Créer un utilisateur.</p>
+            </div>
+            <div class="form-container-user">
+                
+                <form id="user-form" class="form-grid">
+                    <h1>Utilisateur</h1>
+                <div class="form-group">
+                    <input type="text" id="user-name" required />
+                    <label>Nom</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="user-email" required  />
+                    <label>Email</label>
+                </div>
+                
+                <button type="submit" class="cta-button">Enregistrer l'utilisateur</button>
+            </form>
+            </div>
+            
+        </section>
+        </div>
+        
+
+        <section id="filters" class="card filtre">
+            <div class="card-header">
+                <h2>Filtrer les évènements</h2>
+                <button id="reset-filters" type="button" class="ghost-btn">Réinitialiser</button>
+            </div>
+            <div class="filters-grid">
+                
+                <label>Catégorie
+                    <select id="filter-category">
+                        <option value="">Toutes</option>
+                        <option value="conférence">Conférence</option>
+                        <option value="sport">Sport</option>
+                        <option value="atelier">Atelier</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </label>
+                <div class="form-group">
+                    <input type="date" id="filter-date-min" />
+                    <label>Date min</label>
+                </div>
+                <!-- <div class="form-group">
+                    <input type="date" id="filter-date-max" />
+                    <label>Date max</label>
+                </div> -->
+                
+                
+            </div>
+        </section>
+
+        <section id="list" class="card">
+            <div class="card-header">
+                <h2>Évènements</h2>
+                <p id="events-count" class="muted"></p>
+            </div>
+            <div id="events-list" class="events-grid">
+                <!-- Cartes évènements générées par main.ts -->
+            </div>
+        </section>
+    </main>
+
+    <div id="event-modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Contenu détail + formulaire d'inscription injecté par main.ts -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3>NJAYOU FEWOU SOULEMANE</h3>
+                <p>Etudiant en Licence 2 en Conception et <br>développement d'applications pour <br> l'économie numérique.</p>
+            </div>
+            <div>
+                <h3>Fonctionnalités</h3>
+                <ul>
+                    <li>Création d'évènements</li>
+                    <li>Filtrage par catégorie</li>
+                    <li>Filtrage par date</li>
+                    <li>Détail d'évènement </li>
+                    <li>inscription à un évènement</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Projet TypeScript 2025 OrgaPro.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
